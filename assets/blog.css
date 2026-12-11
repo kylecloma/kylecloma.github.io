@@ -1,0 +1,495 @@
+:root {
+  --accent: #9334db;
+  --text: #202323;
+  --muted: #777d7a;
+  --border: #e5e8e5;
+  --soft: #f6f8f6;
+  --background: #ffffff;
+
+  --content-width: 740px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+
+  font: 15px/1.85 -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ============================================================
+   2. MAIN CONTAINER
+   Controls the width and positioning of your article.
+   ============================================================ */
+
+.blog-container {
+  max-width: var(--content-width);
+  margin: 65px auto 100px;
+  padding: 0 24px;
+}
+
+
+/* ============================================================
+   3. NAVIGATION
+   Back to homepage / blog index.
+   ============================================================ */
+
+.blog-nav {
+  margin-bottom: 55px;
+}
+
+.blog-nav a {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.blog-nav a:hover {
+  color: var(--accent);
+}
+
+
+/* ============================================================
+   4. BLOG HEADER
+   Section label, title, date, and author.
+   ============================================================ */
+
+.blog-label {
+  display: inline-block;
+
+  background: var(--accent);
+  color: #ffffff;
+
+  font: 12px/1.4 ui-monospace,
+        SFMono-Regular, Consolas, monospace;
+
+  padding: 5px 12px;
+  margin-bottom: 18px;
+  border-radius: 2px;
+}
+
+.blog-title {
+  font-size: clamp(30px, 5vw, 40px);
+  line-height: 1.25;
+  letter-spacing: -1.2px;
+  font-weight: 650;
+
+  margin: 0 0 14px;
+}
+
+.blog-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+
+/* ============================================================
+   5. ARTICLE TYPOGRAPHY
+   Paragraphs, headings, and hyperlinks.
+   ============================================================ */
+
+.blog-content {
+  line-height: 1.85;
+}
+
+.blog-content p {
+  margin: 0 0 22px;
+}
+
+.blog-content h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+
+  margin: 45px 0 16px;
+}
+
+.blog-content h3 {
+  font-size: 19px;
+  line-height: 1.4;
+
+  margin: 32px 0 12px;
+}
+
+.blog-content h4 {
+  font-size: 16px;
+  margin: 25px 0 10px;
+}
+
+.blog-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: #dec5f2;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.blog-content a:hover {
+  text-decoration-color: var(--accent);
+}
+
+
+/* ============================================================
+   6. IMAGES AND CAPTIONS
+   Works with both regular images and <figure>.
+   ============================================================ */
+
+/* Image container */
+.blog-content figure {
+  margin: 35px 0;
+  text-align: center;
+}
+
+/* All article images */
+.blog-content img {
+  display: block;
+
+  max-width: 100%;
+  width: auto;
+  height: auto;
+
+  margin: 0 auto;
+
+  border-radius: 0px;
+}
+
+/* Images inside figures */
+.blog-content figure img {
+  margin: 0 auto;
+}
+
+/* Image captions */
+.blog-content figcaption {
+    margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Smaller centered images */
+.blog-content .image-small img {
+  max-width: 300px;
+}
+
+/* Medium images */
+.blog-content .image-medium img {
+  max-width: 500px;
+}
+
+/* Full-width images */
+.blog-content .image-full img {
+  width: 100%;
+}
+
+/* Two-column image gallery */
+.blog-content .image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.blog-content .image-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  margin: 0;
+}
+
+/* Gallery images should not have figure margins */
+.blog-content .image-grid figure {
+  margin: 0;
+}
+
+
+/* ============================================================
+   7. BLOCKQUOTES
+   For quotations and highlighted thoughts.
+   ============================================================ */
+
+.blog-content blockquote {
+  margin: 28px 0;
+  padding: 8px 22px;
+
+  border-left: 2px solid var(--accent);
+  background: var(--soft);
+
+  color: #626762;
+  font-style: italic;
+}
+
+
+/* ============================================================
+   8. CODE BLOCKS
+   For programming examples and technical notes.
+   ============================================================ */
+
+.blog-content pre {
+  padding: 18px;
+
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.blog-content code {
+  font-family: ui-monospace,
+               SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+
+/* ============================================================
+   9. MATHEMATICAL EQUATIONS
+   For KaTeX display equations.
+   ============================================================ */
+
+.equation {
+  overflow-x: auto;
+  text-align: center;
+
+  margin: 30px 0;
+  padding: 18px 8px;
+}
+
+
+/* ============================================================
+   10. LISTS
+   Ordered and unordered lists.
+   ============================================================ */
+
+.blog-content ul,
+.blog-content ol {
+  padding-left: 25px;
+  margin: 0 0 22px;
+}
+
+.blog-content li {
+  margin-bottom: 7px;
+}
+
+
+/* ============================================================
+   11. FOOTER
+   ============================================================ */
+
+.blog-footer {
+  border-top: 1px solid var(--border);
+
+  margin-top: 65px;
+  padding-top: 20px;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+
+/* ============================================================
+   12. MOBILE RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 740px) {
+
+  .blog-container {
+    margin-top: 30px;
+    margin-bottom: 60px;
+    padding: 0 20px;
+  }
+
+  .blog-nav {
+    margin-bottom: 38px;
+  }
+
+  .blog-title {
+    font-size: 30px;
+  }
+
+  .blog-content h2 {
+    font-size: 21px;
+    margin-top: 35px;
+  }
+
+  .blog-content h3 {
+    font-size: 18px;
+  }
+
+  .blog-content figure {
+    margin: 25px 0;
+  }
+
+  .blog-content .image-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-content .image-grid img {
+    height: auto;
+  }
+
+  .blog-content pre {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ============================================================
+   TABLE OF CONTENTS
+   ============================================================ */
+
+/* Widen the overall blog container */
+.blog-container {
+  max-width: 1100px;
+}
+
+/* Article + sidebar */
+.blog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 740px) 175px;
+  gap: 65px;
+  align-items: start;
+  justify-content: center;
+}
+
+/* Main article */
+.blog-main {
+  min-width: 0;
+}
+
+/* Sidebar */
+.blog-toc {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  margin-top: 135px;
+}
+
+/* Sidebar heading */
+.toc-details summary {
+  font-family: ui-monospace,
+               SFMono-Regular, Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: .02em;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.toc-details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Navigation list */
+#table-of-contents {
+  border-left: 3px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Individual links */
+#table-of-contents a {
+  display: block;
+  padding: 7px 12px;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: none;
+
+  border-left: 2px solid transparent;
+  margin-left: -2px;
+
+  transition: color .2s ease,
+              border-color .2s ease;
+}
+
+/* Hover */
+#table-of-contents a:hover {
+  color: var(--accent);
+}
+
+/* Currently active section */
+#table-of-contents a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Subheadings (H3) */
+#table-of-contents a.toc-subheading {
+  padding-left: 24px;
+  font-size: 11px;
+}
+
+/* Hide empty TOC */
+.blog-toc:has(nav:empty) {
+  display: none;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 950px) {
+
+  .blog-container {
+    max-width: 740px;
+  }
+
+  .blog-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  /* Put TOC above the article on mobile */
+  .blog-toc {
+    position: static;
+    order: -1;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  /* Make the TOC collapsible */
+  .toc-details {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 15px;
+  }
+
+  .toc-details summary {
+    cursor: pointer;
+    margin-bottom: 0;
+    color: var(--accent);
+  }
+
+  .toc-details[open] summary {
+    margin-bottom: 12px;
+  }
+
+  #table-of-contents a {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+}
