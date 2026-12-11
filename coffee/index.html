@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kyle's personal coffee shop ratings">
+  <title>Coffee Rankings — Kyle Christian Cloma</title>
+  <link rel="stylesheet" href="coffee.css">
+  <script defer src="coffee.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="wrap"><a href="../index.html#misc">← Back to portfolio</a><span class="filename">coffee.tex <span class="dot"></span></span></div></header>
+  <main class="wrap">
+    <span class="section-label">misc / coffee</span>
+    <h1>Kyle's Coffee Shop List</h1>
+    <p class="intro">A very subjective ranking of coffee shops I've visited. I generally prefer sweeter coffee, so these scores reflect my own taste rather than an objective measure of quality. If this website doesn't work, feel free to view the list here: <a href="https://docs.google.com/spreadsheets/d/1_W619WXooix7MGALO-bLA1zgpBk58pT388M3BavPgiM/edit?usp=sharing">Sheets</a>. Keep this list as a guide  only. If the rating is 0, it means I have already visited the coffee shop prior to the making of this list. Thus, I would need to revisit to rate it.</p>
+    
+    <p>(Wait for several seconds for the database to load.)</p>
+    <div class="stats"><div><strong id="total">—</strong><span>Cafés rated</span></div><div><strong id="top-score">—</strong><span>Highest rating</span></div><div><strong>200</strong><span>Goal!</span></div></div>
+    <div class="controls"><label for="search">Search cafés, drinks, or locations</label><input id="search" type="search" placeholder="Search the list…" autocomplete="off"><label for="sort">Sort by</label>
+    
+    
+    <select id="sort">
+      <option value="rank">Rank (best first)</option>
+      <option value="name">Café Name (A–Z)</option>
+
+      <optgroup label="Quality / Taste Profile (40%)">
+        <option value="sweetness">Sweetness / Bean Quality</option>
+        <option value="flavor">Flavor Depth</option>
+        <option value="aftertaste">Aftertaste / Consistency</option>
+      </optgroup>
+
+      <optgroup label="Strength + Composition (36%)">
+        <option value="espresso">Espresso Strength</option>
+        <option value="milk">Milk Quality</option>
+        <option value="balance">Sweetness-Strength Balance</option>
+      </optgroup>
+
+      <optgroup label="Ambience (20%)">
+        <option value="lighting">Lighting & Aesthetic</option>
+        <option value="stayability">Stayability</option>
+        <option value="noise">Noise Level</option>
+      </optgroup>
+
+      <optgroup label="Miscellaneous (4%)">
+        <option value="others">Others (Staff / Preparation)</option>
+      </optgroup>
+    </select>
+
+    
+    
+    </div>
+    <p id="status" class="status" role="status">Loading coffee ratings…</p>
+    <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Café</th><th>Order</th><th class="desktop">Location</th><th class="desktop">Price</th><th>Rating</th><th></th></tr></thead><tbody id="coffee-body"></tbody></table></div>
+    <p class="footnote">Click “Details” to see the individual scoring categories. Scores are personal opinions and may change over time.</p>
+    <footer>© <span id="year"></span> Kyle Christian Cloma</footer>
+  </main>
+</body>
+</html>
