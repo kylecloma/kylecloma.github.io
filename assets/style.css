@@ -100,6 +100,12 @@ p { margin: 0 0 17px; }
   }
 }
 
+.monospace {
+  font: 14px ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
 
 /* All hyperlinks */
 a {
@@ -171,4 +177,126 @@ a:hover {
   font-size: 12px;
   color: var(--muted);
   margin-top: 5px;
+}
+
+/* ==========================================
+   IMAGE LIGHTBOX
+   ========================================== */
+
+/* Text that opens the image */
+.image-link {
+  background: none;
+  border: none;
+  padding: 0;
+
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.image-link:hover {
+  text-decoration: underline;
+}
+
+/* Dark overlay */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.88);
+
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+/* Image */
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+
+/* Zoomed image */
+.lightbox img.zoomed {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+/* Allow scrolling when zoomed */
+.lightbox:has(img.zoomed) {
+  display: block;
+  overflow: auto;
+  text-align: center;
+}
+
+.lightbox:has(img.zoomed) img {
+  margin: auto;
+}
+
+/* Close button */
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+
+  background: none;
+  border: none;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+/* ==========================================
+   CLICKABLE WORD TRANSLATIONS
+   ========================================== */
+
+.translation {
+  display: inline;
+  cursor: pointer;
+}
+
+/* Hide the checkbox */
+.translation input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Clickable word */
+.translation-word {
+  color: var(--accent);
+}
+
+/* Translation hidden by default */
+.translation-meaning {
+  display: none;
+  color: var(--muted);
+  font-size: 1em;
+}
+
+/* Show translation when clicked */
+.translation input:checked ~ .translation-meaning {
+  display: inline;
+}
+
+/* Keyboard accessibility */
+.translation:focus-within .translation-word {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
