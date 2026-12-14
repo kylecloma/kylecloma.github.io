@@ -2,7 +2,7 @@
    ONLY REQUIRED EDIT: paste your deployed Apps Script /exec URL.
    The rest of this file handles loading, search, sorting, and details.
    ============================================================ */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-aavFfowQOXAlmgdePkjVZJbKeAh8d-zbJ2Dxd8CKxZl-L8bfBXdDpsD_zHWpSXY5/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyS0iLJddnQFKVoxOOouNigSSnGxfFK8w_lR3Gw1JH8n-nL5qKTpaNs7qVIVRxyOsO6/exec";
 
 const body = document.getElementById('coffee-body');
 const status = document.getElementById('status');
