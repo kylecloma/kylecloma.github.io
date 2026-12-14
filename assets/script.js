@@ -146,7 +146,7 @@ async function loadBlogPosts() {
       link.textContent = post.title;
 
       heading.append(link);
-      article.append(date, heading);
+      article.append(heading, date);
       container.append(article);
     });
 
