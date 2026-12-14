@@ -161,3 +161,40 @@ async function loadBlogPosts() {
 }
 
 loadBlogPosts();
+
+/* ==========================================
+   IMAGE LIGHTBOX
+   ========================================== */
+
+function openImage(path) {
+  const lightbox = document.getElementById("image-lightbox");
+  const image = document.getElementById("lightbox-image");
+
+  image.src = path;
+  image.classList.remove("zoomed");
+
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeImage() {
+  const lightbox = document.getElementById("image-lightbox");
+
+  lightbox.classList.remove("open");
+  document.getElementById("lightbox-image").classList.remove("zoomed");
+
+  document.body.style.overflow = "";
+}
+
+// Click the image to zoom to its original size
+document.getElementById("lightbox-image")?.addEventListener("click", function(event) {
+  event.stopPropagation();
+  this.classList.toggle("zoomed");
+});
+
+// Press Escape to close
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeImage();
+  }
+});
