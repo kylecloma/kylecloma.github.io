@@ -300,3 +300,47 @@ a:hover {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+
+/* ==========================================
+   COMPACT AWARDS LIST
+   ========================================== */
+
+.awards-list {
+  margin-top: 20px;
+}
+
+.award-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+
+  align-items: baseline;
+  margin-bottom: 7px;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.award-year {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.award-item strong {
+  font-weight: 650;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .award-item {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .award-year {
+    font-size: 13px;
+  }
+}
